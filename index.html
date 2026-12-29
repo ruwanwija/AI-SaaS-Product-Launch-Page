@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SynthFlow AI — Autonomous AI Workflow Automation Platform</title>
+  <meta name="description" content="Orchestrate multi-agent AI workflows, connect 300+ APIs, and automate complex enterprise operations with human-in-the-loop approvals and zero glue code." />
+
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SynthFlow AI — Autonomous AI Workflow Automation Platform" />
+  <meta property="og:description" content="Build, observe, and scale deterministic multi-agent AI workflows across your stack in minutes." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#060913" />
+
+  <!-- Inline SVG Favicon (Self-contained, zero external file dependency) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 20.5L15 9.5L18.5 16L23 11.5M23 11.5H18.5M23 11.5V16' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Compiled & Minified Tailwind CSS -->
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+
+  <!-- Prevent Theme Flash Before First Paint (Defaults to Dark Mode) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('synthflow-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="relative overflow-x-hidden antialiased">
+
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
+    Skip to main content
+  </a>
+
+  <!-- =========================================================================
+       1. DISMISSIBLE ANNOUNCEMENT BAR
+  ========================================================================== -->
+  <div id="announcement-bar" class="relative z-40 border-b border-brand-500/20 bg-gradient-to-r from-brand-950 via-surface-900 to-brand-950 text-surface-100">
+    <div class="container flex items-center justify-center gap-3 py-2.5 pr-10 text-xs sm:text-sm">
+      <span class="inline-flex shrink-0 items-center rounded-full bg-brand-500/25 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-brand-300 ring-1 ring-inset ring-brand-400/30">
+        New v2.4
+      </span>
+      <p class="truncate text-surface-200">
+        Introducing <strong class="font-semibold text-white">Autonomous Multi-Agent Pipelines</strong> &amp; 40+ native enterprise connectors.
+      </p>
+      <a href="#workflows" class="hidden shrink-0 items-center gap-1 font-semibold text-accent-400 transition-colors hover:text-accent-400/80 sm:inline-flex">
+        Explore workflows
+        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+        </svg>
+      </a>
+      <button id="dismiss-announcement" type="button" aria-label="Dismiss announcement" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-surface-400 transition-colors hover:bg-white/10 hover:text-white">
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. STICKY GLASSMORPHIC NAVBAR
+  ========================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 border-b border-transparent bg-surface-50/80 backdrop-blur-xl transition-all duration-300 dark:bg-surface-950/75">
+    <div class="container flex h-16 items-center justify-between gap-4 sm:h-[72px]">
+      <!-- Brand Logo -->
+      <a href="#" class="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 via-brand-600 to-accent-500 text-white shadow-glow-brand-sm transition-transform duration-200 group-hover:scale-105">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 17l5.5-10L13 13l7-7" />
+            <path d="M15 6h5v5" />
+            <circle cx="4" cy="17" r="1.5" fill="currentColor" />
+            <circle cx="13" cy="13" r="1.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="font-display text-lg font-bold tracking-tight text-surface-950 dark:text-white">
+          SynthFlow<span class="text-brand-500 dark:text-brand-400">AI</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+        <a href="#features" class="nav-link" data-nav-link="features">Features</a>
+        <a href="#workflows" class="nav-link" data-nav-link="workflows">Workflows</a>
+        <a href="#integrations" class="nav-link" data-nav-link="integrations">Integrations</a>
+        <a href="#pricing" class="nav-link" data-nav-link="pricing">Pricing</a>
+        <a href="#faq" class="nav-link" data-nav-link="faq">FAQ</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Theme Toggle (Dark / Light) -->
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-surface-200 bg-white text-surface-600 transition-colors hover:border-surface-300 hover:text-surface-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-surface-300 dark:hover:border-white/20 dark:hover:text-white">
+          <!-- Sun icon (visible in dark mode) -->
+          <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <!-- Moon icon (visible in light mode) -->
+          <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button type="button" data-open-modal="auth" data-auth-tab="signin" class="hidden rounded-xl px-3.5 py-2 text-sm font-semibold text-surface-700 transition-colors hover:text-surface-950 dark:text-surface-200 dark:hover:text-white sm:inline-flex">
+          Sign in
+        </button>
+
+        <button type="button" data-open-modal="auth" data-auth-tab="signup" data-plan="Pro Free Trial" class="btn-primary hidden !py-2.5 !px-4 sm:inline-flex">
+          Start Free Trial
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-surface-200 bg-white text-surface-700 transition-colors hover:bg-surface-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-surface-200 dark:hover:bg-white/[0.08] lg:hidden">
+          <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-surface-200 bg-surface-50/95 backdrop-blur-xl dark:border-white/10 dark:bg-surface-950/95 lg:hidden">
+      <div class="container flex flex-col gap-1 py-4">
+        <a href="#features" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-surface-700 hover:bg-surface-200/60 dark:text-surface-200 dark:hover:bg-white/5">Features</a>
+        <a href="#workflows" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-surface-700 hover:bg-surface-200/60 dark:text-surface-200 dark:hover:bg-white/5">Workflows</a>
+        <a href="#integrations" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-surface-700 hover:bg-surface-200/60 dark:text-surface-200 dark:hover:bg-white/5">Integrations</a>
+        <a href="#pricing" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-surface-700 hover:bg-surface-200/60 dark:text-surface-200 dark:hover:bg-white/5">Pricing</a>
+        <a href="#faq" class="mobile-nav-link rounded-xl px-4 py-3 text-base font-medium text-surface-700 hover:bg-surface-200/60 dark:text-surface-200 dark:hover:bg-white/5">FAQ</a>
+        <div class="mt-3 grid grid-cols-2 gap-3 border-t border-surface-200 pt-4 dark:border-white/10">
+          <button type="button" data-open-modal="auth" data-auth-tab="signin" class="btn-secondary w-full">Sign in</button>
+          <button type="button" data-open-modal="auth" data-auth-tab="signup" data-plan="Pro Free Trial" class="btn-primary w-full">Start Free</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- =========================================================================
+         3. HERO SECTION + INTERACTIVE AI WORKFLOW SIMULATOR
+    ========================================================================== -->
+    <section class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <!-- Ambient Grid & Radial Aurora -->
+      <div class="pointer-events-none absolute inset-0 bg-grid-pattern opacity-80" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 hero-glow" aria-hidden="true"></div>
+
+      <div class="container relative z-10">
+        <!-- Hero Copy -->
+        <div class="mx-auto max-w-4xl text-center">
+          <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-surface-200 bg-white/90 px-4 py-1.5 text-xs font-medium text-surface-700 shadow-sm backdrop-blur dark:border-white/10 dark:bg-white/[0.04] dark:text-surface-200">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-emerald-400"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+            </span>
+            <span>SOC 2 Type II Certified &bull; 99.99% Uptime SLA &bull; Zero-Data-Retention</span>
+          </div>
+
+          <h1 class="text-4xl font-extrabold leading-[1.08] tracking-tight text-surface-950 dark:text-white sm:text-6xl lg:text-[4.25rem]">
+            Automate complex work with
+            <span class="text-gradient">autonomous AI workflows.</span>
+          </h1>
+
+          <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-surface-600 dark:text-surface-300 sm:text-lg sm:leading-8">
+            Orchestrate LLM agents, internal APIs, and enterprise tools on one visual canvas. Ship production-grade automations with deterministic guardrails, human approvals, and full trace replay.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <button type="button" data-open-modal="auth" data-auth-tab="signup" data-plan="Starter Free" class="btn-primary w-full px-7 py-3.5 text-base sm:w-auto">
+              Start Building Free
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <button type="button" data-open-modal="demo" class="btn-secondary w-full px-7 py-3.5 text-base sm:w-auto">
+              <svg class="h-4 w-4 text-brand-500 dark:text-brand-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+              </svg>
+              Watch 2-Min Demo
+            </button>
+          </div>
+
+          <!-- Trust Micro-copy -->
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-surface-500 dark:text-surface-400">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              No credit card required
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              2,500 free monthly runs
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              Deploy in under 60 seconds
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive SynthFlow Studio Product Preview -->
+        <div class="mx-auto mt-14 max-w-5xl" data-reveal>
+          <div class="relative rounded-2xl border border-surface-200/90 bg-white/95 p-2 shadow-2xl ring-1 ring-black/5 dark:border-white/10 dark:bg-surface-900/90 dark:shadow-glow-brand dark:ring-white/5">
+            <div class="overflow-hidden rounded-xl border border-surface-200 bg-surface-50 dark:border-white/[0.07] dark:bg-surface-950">
+
+              <!-- Studio Window Top Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-surface-200 bg-white px-4 py-3 dark:border-white/[0.08] dark:bg-surface-900/90">
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+                    <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
+                    <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
+                  </div>
+                  <div class="h-4 w-px bg-surface-200 dark:bg-white/10"></div>
+                  <span id="sim-filename" class="font-mono text-xs font-medium text-surface-700 dark:text-surface-200">
+                    lead-enrichment-agent.flow
+                  </span>
+                  <span class="hidden items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 sm:inline-flex">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    Deployed
+                  </span>
+                </div>
+
+                <!-- Interactive Template Switcher + Run Button -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="inline-flex rounded-lg border border-surface-200 bg-surface-100 p-0.5 dark:border-white/10 dark:bg-surface-950" role="tablist" aria-label="Workflow templates">
+                    <button type="button" role="tab" aria-selected="true" data-sim-template="sales" class="sim-tab rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-surface-900 shadow-sm transition-all dark:bg-brand-500 dark:text-white">
+                      Sales Enrichment
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-sim-template="support" class="sim-tab rounded-md px-2.5 py-1 text-xs font-medium text-surface-600 transition-all hover:text-surface-900 dark:text-surface-400 dark:hover:text-white">
+                      Support Triage
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-sim-template="devops" class="sim-tab rounded-md px-2.5 py-1 text-xs font-medium text-surface-600 transition-all hover:text-surface-900 dark:text-surface-400 dark:hover:text-white">
+                      PR Reviewer
+                    </button>
+                  </div>
+
+                  <button id="sim-run-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                    </svg>
+                    <span>Run Simulation</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Visual Node Canvas -->
+              <div class="relative bg-grid-pattern px-4 py-8 sm:px-8 sm:py-10">
+                <div id="sim-nodes" class="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-5">
+                  <!-- Node 1 -->
+                  <div class="workflow-node" data-node-index="0">
+                    <div class="mb-2.5 flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1.5 rounded-md bg-brand-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-600 dark:text-brand-300" data-node-type>
+                        Trigger
+                      </span>
+                      <span class="node-indicator h-2 w-2 rounded-full bg-surface-300 dark:bg-surface-600"></span>
+                    </div>
+                    <h3 class="text-sm font-bold text-surface-900 dark:text-white" data-node-title>HubSpot Webhook</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-surface-500 dark:text-surface-400" data-node-desc>Captures new inbound demo signup payload in real time.</p>
+                    <div class="mt-3 flex items-center justify-between border-t border-surface-100 pt-2.5 font-mono text-[11px] text-surface-500 dark:border-white/5 dark:text-surface-400">
+                      <span data-node-meta>POST /v2/hooks</span>
+                      <span class="node-time font-semibold text-surface-400">--</span>
+                    </div>
+                  </div>
+
+                  <!-- Node 2 -->
+                  <div class="workflow-node" data-node-index="1">
+                    <div class="mb-2.5 flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1.5 rounded-md bg-violet-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-violet-600 dark:text-violet-300" data-node-type>
+                        AI Agent
+                      </span>
+                      <span class="node-indicator h-2 w-2 rounded-full bg-surface-300 dark:bg-surface-600"></span>
+                    </div>
+                    <h3 class="text-sm font-bold text-surface-900 dark:text-white" data-node-title>Account Researcher</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-surface-500 dark:text-surface-400" data-node-desc>Enriches firmographics, funding stage, and tech stack via RAG.</p>
+                    <div class="mt-3 flex items-center justify-between border-t border-surface-100 pt-2.5 font-mono text-[11px] text-surface-500 dark:border-white/5 dark:text-surface-400">
+                      <span data-node-meta>claude-3.7-sonnet</span>
+                      <span class="node-time font-semibold text-surface-400">--</span>
+                    </div>
+                  </div>
+
+                  <!-- Node 3 -->
+                  <div class="workflow-node" data-node-index="2">
+                    <div class="mb-2.5 flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1.5 rounded-md bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-amber-600 dark:text-amber-300" data-node-type>
+                        Guardrail
+                      </span>
+                      <span class="node-indicator h-2 w-2 rounded-full bg-surface-300 dark:bg-surface-600"></span>
+                    </div>
+                    <h3 class="text-sm font-bold text-surface-900 dark:text-white" data-node-title>ICP Fit &amp; Policy</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-surface-500 dark:text-surface-400" data-node-desc>Validates JSON schema &amp; scores intent &ge; 85/100 threshold.</p>
+                    <div class="mt-3 flex items-center justify-between border-t border-surface-100 pt-2.5 font-mono text-[11px] text-surface-500 dark:border-white/5 dark:text-surface-400">
+                      <span data-node-meta>schema: strict</span>
+                      <span class="node-time font-semibold text-surface-400">--</span>
+                    </div>
+                  </div>
+
+                  <!-- Node 4 -->
+                  <div class="workflow-node" data-node-index="3">
+                    <div class="mb-2.5 flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-600 dark:text-emerald-300" data-node-type>
+                        Action
+                      </span>
+                      <span class="node-indicator h-2 w-2 rounded-full bg-surface-300 dark:bg-surface-600"></span>
+                    </div>
+                    <h3 class="text-sm font-bold text-surface-900 dark:text-white" data-node-title>Slack &amp; CRM Sync</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-surface-500 dark:text-surface-400" data-node-desc>Posts executive brief in #sales-vip and queues tailored email.</p>
+                    <div class="mt-3 flex items-center justify-between border-t border-surface-100 pt-2.5 font-mono text-[11px] text-surface-500 dark:border-white/5 dark:text-surface-400">
+                      <span data-node-meta>2 connectors</span>
+                      <span class="node-time font-semibold text-surface-400">--</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Animated Connector Line (Desktop) -->
+                <svg class="pointer-events-none absolute left-0 top-1/2 hidden h-8 w-full -translate-y-1/2 md:block" preserveAspectRatio="none" viewBox="0 0 1000 32" fill="none" aria-hidden="true">
+                  <line x1="120" y1="16" x2="880" y2="16" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" class="animate-beam-dash text-brand-500/40 dark:text-brand-400/40" />
+                </svg>
+              </div>
+
+              <!-- Live Telemetry Footer Console -->
+              <div class="flex flex-col gap-3 border-t border-surface-200 bg-surface-900 px-4 py-3.5 text-xs text-surface-300 dark:border-white/[0.08] sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-2.5 font-mono">
+                  <span id="sim-status-dot" class="h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span id="sim-log" class="truncate text-surface-200">Ready — click "Run Simulation" to trace live multi-agent execution.</span>
+                </div>
+                <div class="flex shrink-0 items-center gap-4 font-mono text-[11px] text-surface-400">
+                  <span>Latency: <strong id="sim-latency" class="text-white">148ms</strong></span>
+                  <span>Tokens: <strong id="sim-tokens" class="text-white">1,240</strong></span>
+                  <span>Cost: <strong id="sim-cost" class="text-accent-400">$0.0042</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. SOCIAL PROOF — INFINITE LOGO MARQUEE
+    ========================================================================== -->
+    <section class="border-y border-surface-200/80 bg-white/60 py-12 dark:border-white/[0.06] dark:bg-surface-900/35">
+      <div class="container">
+        <p class="mb-8 text-center text-xs font-semibold uppercase tracking-[0.18em] text-surface-500 dark:text-surface-400">
+          Trusted by 12,000+ engineering &amp; operations teams worldwide
+        </p>
+
+        <div class="marquee-mask relative overflow-hidden">
+          <div class="marquee-track flex w-max animate-marquee items-center gap-12 sm:gap-16">
+            <!-- Logo Set 1 -->
+            <div class="flex items-center gap-12 sm:gap-16 text-surface-500 dark:text-surface-400">
+              <div class="flex items-center gap-2.5 opacity-75 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L2 19h20L12 2zm0 5.5L17.2 17H6.8L12 7.5z"/></svg>
+                <span class="font-display text-lg font-bold tracking-tight">Veloce</span>
+              </div>
+              <div class="flex items-center gap-2.5 opacity-75 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/></svg>
+                <span class="font-display text-lg font-bold tracking-tight">Kinetix</span>
+              </div>
+              <div class="flex items-center gap-2.5 opacity-75 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span class="font-display text-lg font-bold tracking-tight">Northstar</span>
+              </div>
+              <div class="flex items-center gap-2.5 opacity-75 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
+                <span class="font-display text-lg font-bold tracking-tight">Arcadia</span>
+              </div>
+              <div class="flex items-center gap-2.5 opacity-75 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16v3H4zm3 5h13v3H7zm-3 5h16v3H4z"/></svg>
+                <span class="font-display text-lg font-bold tracking-tight">Stratos</span>
+              </div>
+              <div class="flex items-center gap-2.5 opacity-75 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/></svg>
+                <span class="font-display text-lg font-bold tracking-tight">LumenOps</span>
+              </div>
+              <div class="flex items-center gap-2.5 opacity-75 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h4l3-7 4 14 2-7h3"/></svg>
+                <span class="font-display text-lg font-bold tracking-tight">PulseGrid</span>
+              </div>
+              <div class="flex items-center gap-2.5 opacity-75 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4" stroke="currentColor" stroke-width="2"/></svg>
+                <span class="font-display text-lg font-bold tracking-tight">Helios Labs</span>
+              </div>
+            </div>
+
+            <!-- Logo Set 2 (Seamless Loop Duplicate) -->
+            <div class="flex items-center gap-12 sm:gap-16 text-surface-500 dark:text-surface-400" aria-hidden="true">
+              <div class="flex items-center gap-2.5 opacity-75"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 19h20L12 2zm0 5.5L17.2 17H6.8L12 7.5z"/></svg><span class="font-display text-lg font-bold tracking-tight">Veloce</span></div>
+              <div class="flex items-center gap-2.5 opacity-75"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/></svg><span class="font-display text-lg font-bold tracking-tight">Kinetix</span></div>
+              <div class="flex items-center gap-2.5 opacity-75"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span class="font-display text-lg font-bold tracking-tight">Northstar</span></div>
+              <div class="flex items-center gap-2.5 opacity-75"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><span class="font-display text-lg font-bold tracking-tight">Arcadia</span></div>
+              <div class="flex items-center gap-2.5 opacity-75"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v3H4zm3 5h13v3H7zm-3 5h16v3H4z"/></svg><span class="font-display text-lg font-bold tracking-tight">Stratos</span></div>
+              <div class="flex items-center gap-2.5 opacity-75"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/></svg><span class="font-display text-lg font-bold tracking-tight">LumenOps</span></div>
+              <div class="flex items-center gap-2.5 opacity-75"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12h4l3-7 4 14 2-7h3"/></svg><span class="font-display text-lg font-bold tracking-tight">PulseGrid</span></div>
+              <div class="flex items-center gap-2.5 opacity-75"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4" stroke="currentColor" stroke-width="2"/></svg><span class="font-display text-lg font-bold tracking-tight">Helios Labs</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. IMPACT METRICS BAND (SCROLL-ANIMATED COUNTERS)
+    ========================================================================== -->
+    <section class="py-16 sm:py-20">
+      <div class="container">
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6" data-reveal>
+          <div class="glass-panel p-6 text-center">
+            <div class="font-display text-3xl font-extrabold text-surface-950 dark:text-white sm:text-4xl">
+              <span data-counter="14.8" data-decimals="1" data-suffix="M+">14.8M+</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-surface-500 dark:text-surface-400 sm:text-sm">Autonomous runs daily</p>
+          </div>
+          <div class="glass-panel p-6 text-center">
+            <div class="font-display text-3xl font-extrabold text-brand-600 dark:text-brand-400 sm:text-4xl">
+              <span data-counter="82" data-decimals="0" data-suffix="%">82%</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-surface-500 dark:text-surface-400 sm:text-sm">Less manual ops overhead</p>
+          </div>
+          <div class="glass-panel p-6 text-center">
+            <div class="font-display text-3xl font-extrabold text-surface-950 dark:text-white sm:text-4xl">
+              <span data-counter="118" data-decimals="0" data-prefix="<" data-suffix="ms">&lt;118ms</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-surface-500 dark:text-surface-400 sm:text-sm">Median orchestration latency</p>
+          </div>
+          <div class="glass-panel p-6 text-center">
+            <div class="font-display text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 sm:text-4xl">
+              <span data-counter="99.99" data-decimals="2" data-suffix="%">99.99%</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-surface-500 dark:text-surface-400 sm:text-sm">Verified enterprise SLA</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. BENTO GRID FEATURES SHOWCASE
+    ========================================================================== -->
+    <section id="features" class="scroll-mt-20 py-20 sm:py-28">
+      <div class="container">
+        <div class="mx-auto max-w-3xl text-center" data-reveal>
+          <span class="section-badge">Platform Capabilities</span>
+          <h2 class="mt-4 text-3xl font-extrabold text-surface-950 dark:text-white sm:text-5xl">
+            Everything you need to run AI in production
+          </h2>
+          <p class="mt-4 text-base text-surface-600 dark:text-surface-300 sm:text-lg">
+            Move beyond fragile prompt scripts. SynthFlow combines visual orchestration, model failover, deterministic validation, and enterprise governance in one cohesive runtime.
+          </p>
+        </div>
+
+        <!-- 12-Column Asymmetric Bento Grid -->
+        <div class="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-12">
+
+          <!-- Bento 1 (7 Cols): Multi-Agent Visual Orchestrator -->
+          <article class="bento-card lg:col-span-7" data-reveal>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="9" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v2a2 2 0 002 2h8a2 2 0 002-2V9M12 13v2"/></svg>
+                </span>
+                <h3 class="mt-4 text-xl font-bold text-surface-950 dark:text-white">Visual Multi-Agent Orchestrator</h3>
+                <p class="mt-2 max-w-xl text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+                  Chain parallel research agents, conditional branches, retry policies, and webhook triggers visually — or sync bidirectionally with Git-versioned YAML.
+                </p>
+              </div>
+            </div>
+            <!-- Embedded Micro-UI -->
+            <div class="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-surface-200 bg-surface-50 p-4 dark:border-white/[0.07] dark:bg-surface-950/80">
+              <div class="rounded-lg border border-surface-200 bg-white p-3 dark:border-white/10 dark:bg-surface-900">
+                <div class="flex items-center justify-between text-[11px] font-mono text-surface-400">
+                  <span>PARALLEL</span>
+                  <span class="text-emerald-500">&bull; 3x</span>
+                </div>
+                <p class="mt-1.5 text-xs font-semibold text-surface-900 dark:text-white">Sub-Agent Fan-Out</p>
+                <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-200 dark:bg-surface-800">
+                  <div class="h-full w-4/5 rounded-full bg-brand-500"></div>
+                </div>
+              </div>
+              <div class="rounded-lg border border-surface-200 bg-white p-3 dark:border-white/10 dark:bg-surface-900">
+                <div class="flex items-center justify-between text-[11px] font-mono text-surface-400">
+                  <span>ROUTER</span>
+                  <span class="text-accent-500">IF/ELSE</span>
+                </div>
+                <p class="mt-1.5 text-xs font-semibold text-surface-900 dark:text-white">Confidence Gate</p>
+                <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-200 dark:bg-surface-800">
+                  <div class="h-full w-11/12 rounded-full bg-accent-500"></div>
+                </div>
+              </div>
+              <div class="rounded-lg border border-surface-200 bg-white p-3 dark:border-white/10 dark:bg-surface-900">
+                <div class="flex items-center justify-between text-[11px] font-mono text-surface-400">
+                  <span>MEMORY</span>
+                  <span class="text-violet-400">VECTOR</span>
+                </div>
+                <p class="mt-1.5 text-xs font-semibold text-surface-900 dark:text-white">Shared Context</p>
+                <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-200 dark:bg-surface-800">
+                  <div class="h-full w-3/4 rounded-full bg-violet-500"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 2 (5 Cols): Model-Agnostic Routing -->
+          <article class="bento-card lg:col-span-5" data-reveal>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500/10 text-accent-600 dark:text-accent-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-surface-950 dark:text-white">Model-Agnostic Failover</h3>
+            <p class="mt-2 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+              Avoid vendor lock-in. Route simple classification to fast models and complex reasoning to frontier LLMs with automatic rate-limit failover.
+            </p>
+            <div class="mt-6 space-y-2.5 font-mono text-xs">
+              <div class="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5">
+                <span class="font-semibold text-surface-900 dark:text-white">Primary: Claude 3.7 Sonnet</span>
+                <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-300">94ms &bull; ACTIVE</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-surface-200 bg-surface-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-surface-950/70">
+                <span class="text-surface-700 dark:text-surface-300">Fallback 1: GPT-4o</span>
+                <span class="text-[10px] text-surface-400">STANDBY</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-surface-200 bg-surface-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-surface-950/70">
+                <span class="text-surface-700 dark:text-surface-300">Fallback 2: Gemini 2.5 Pro</span>
+                <span class="text-[10px] text-surface-400">STANDBY</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 3 (5 Cols): Human-in-the-Loop Approvals (Interactive Micro-Widget!) -->
+          <article class="bento-card lg:col-span-5" data-reveal>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-surface-950 dark:text-white">Human-in-the-Loop Approvals</h3>
+            <p class="mt-2 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+              Pause high-stakes actions like refunds or outbound contracts until a teammate approves directly inside Slack or Teams.
+            </p>
+            <div class="mt-6 rounded-xl border border-surface-200 bg-surface-50 p-4 dark:border-white/10 dark:bg-surface-950/80">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-surface-900 dark:text-white">#ops-approvals</span>
+                <span id="hitl-badge" class="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-300">Awaiting review</span>
+              </div>
+              <p class="mt-2 text-xs text-surface-600 dark:text-surface-300">
+                Agent requests approval to issue <strong class="text-surface-900 dark:text-white">$420.00</strong> SLA credit to <code class="font-mono text-brand-500">acme-corp</code>.
+              </p>
+              <div class="mt-3.5 flex gap-2">
+                <button id="hitl-approve-btn" type="button" class="flex-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-500">
+                  Approve Action
+                </button>
+                <button id="hitl-reset-btn" type="button" class="rounded-lg border border-surface-200 bg-white px-3 py-1.5 text-xs font-semibold text-surface-600 transition-colors hover:bg-surface-100 dark:border-white/10 dark:bg-surface-900 dark:text-surface-300 dark:hover:bg-white/5">
+                  Edit
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 4 (7 Cols): Deterministic Guardrails & Evals -->
+          <article class="bento-card lg:col-span-7" data-reveal>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-surface-950 dark:text-white">Deterministic Guardrails &amp; Automated Evals</h3>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+              Enforce strict JSON schemas, PII redaction, and grounded citation checks on every single output before it ever touches downstream customer systems.
+            </p>
+            <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div class="rounded-xl border border-surface-200 bg-surface-50 p-4 dark:border-white/10 dark:bg-surface-950/80">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-surface-700 dark:text-surface-200">Groundedness Score</span>
+                  <span class="font-mono text-emerald-600 dark:text-emerald-400">99.4%</span>
+                </div>
+                <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-surface-200 dark:bg-surface-800">
+                  <div class="h-full w-[99%] rounded-full bg-gradient-to-r from-brand-500 to-emerald-400"></div>
+                </div>
+                <p class="mt-2 text-[11px] text-surface-500 dark:text-surface-400">Verified across 10,000 golden eval fixtures</p>
+              </div>
+              <div class="rounded-xl border border-surface-200 bg-surface-50 p-4 font-mono text-xs dark:border-white/10 dark:bg-surface-950/80">
+                <div class="flex items-center justify-between text-emerald-600 dark:text-emerald-400">
+                  <span>PII Redaction Filter</span>
+                  <span>PASS</span>
+                </div>
+                <p class="mt-2 text-[11px] text-surface-500 dark:text-surface-400">
+                  Masked <span class="rounded bg-surface-200 px-1 text-surface-800 dark:bg-surface-800 dark:text-surface-200">[SSN]</span>, <span class="rounded bg-surface-200 px-1 text-surface-800 dark:bg-surface-800 dark:text-surface-200">[CARD]</span>, <span class="rounded bg-surface-200 px-1 text-surface-800 dark:bg-surface-800 dark:text-surface-200">[API_KEY]</span> prior to inference.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 5 (6 Cols): Real-Time Observability & Replay -->
+          <article class="bento-card lg:col-span-6" data-reveal>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-surface-950 dark:text-white">Full Trace Observability &amp; Time-Travel Replay</h3>
+            <p class="mt-2 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+              Inspect exact prompts, tool calls, token costs, and latency waterfalls. Fork any failed production run and replay from step N with one click.
+            </p>
+            <div class="mt-6 space-y-2 rounded-xl border border-surface-200 bg-surface-50 p-4 font-mono text-[11px] dark:border-white/10 dark:bg-surface-950/80">
+              <div class="flex items-center gap-3">
+                <span class="w-24 shrink-0 text-surface-500 dark:text-surface-400">webhook.in</span>
+                <div class="h-2.5 w-10 rounded bg-brand-500"></div>
+                <span class="text-surface-400">12ms</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-24 shrink-0 text-surface-500 dark:text-surface-400">vector.fetch</span>
+                <div class="ml-6 h-2.5 w-20 rounded bg-accent-500"></div>
+                <span class="text-surface-400">38ms</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-24 shrink-0 text-surface-500 dark:text-surface-400">agent.reason</span>
+                <div class="ml-16 h-2.5 w-32 rounded bg-violet-500"></div>
+                <span class="text-surface-400">74ms</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-24 shrink-0 text-surface-500 dark:text-surface-400">crm.upsert</span>
+                <div class="ml-32 h-2.5 w-12 rounded bg-emerald-500"></div>
+                <span class="text-surface-400">24ms</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 6 (6 Cols): Enterprise Security -->
+          <article class="bento-card lg:col-span-6" data-reveal>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-surface-950 dark:text-white">Zero-Retention Security &amp; VPC Deployment</h3>
+            <p class="mt-2 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+              Your proprietary data is never used to train external models. Deploy in our isolated multi-tenant cloud or self-host inside your own AWS/GCP VPC.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div class="rounded-xl border border-surface-200 bg-surface-50 px-3 py-3 text-center dark:border-white/10 dark:bg-surface-950/80">
+                <span class="block font-display text-sm font-bold text-surface-900 dark:text-white">SOC 2 II</span>
+                <span class="text-[11px] text-surface-500">Audited</span>
+              </div>
+              <div class="rounded-xl border border-surface-200 bg-surface-50 px-3 py-3 text-center dark:border-white/10 dark:bg-surface-950/80">
+                <span class="block font-display text-sm font-bold text-surface-900 dark:text-white">HIPAA</span>
+                <span class="text-[11px] text-surface-500">BAA Ready</span>
+              </div>
+              <div class="rounded-xl border border-surface-200 bg-surface-50 px-3 py-3 text-center dark:border-white/10 dark:bg-surface-950/80">
+                <span class="block font-display text-sm font-bold text-surface-900 dark:text-white">GDPR</span>
+                <span class="text-[11px] text-surface-500">EU Residency</span>
+              </div>
+              <div class="rounded-xl border border-surface-200 bg-surface-50 px-3 py-3 text-center dark:border-white/10 dark:bg-surface-950/80">
+                <span class="block font-display text-sm font-bold text-surface-900 dark:text-white">SAML SSO</span>
+                <span class="text-[11px] text-surface-500">Okta / Entra</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. INTERACTIVE DEPARTMENT PLAYBOOKS & CODE SNIPPET
+    ========================================================================== -->
+    <section id="workflows" class="scroll-mt-20 border-y border-surface-200/80 bg-white/70 py-20 dark:border-white/[0.06] dark:bg-surface-900/35 sm:py-28">
+      <div class="container">
+        <div class="mx-auto max-w-3xl text-center" data-reveal>
+          <span class="section-badge">Workflow Playbooks</span>
+          <h2 class="mt-4 text-3xl font-extrabold text-surface-950 dark:text-white sm:text-5xl">
+            Built for every high-velocity team
+          </h2>
+          <p class="mt-4 text-base text-surface-600 dark:text-surface-300 sm:text-lg">
+            Start from battle-tested blueprints and customize every prompt, schema, and connector visually or in clean TypeScript.
+          </p>
+        </div>
+
+        <!-- Playbook Tabs -->
+        <div class="mt-10 flex flex-wrap justify-center gap-2.5" role="tablist" aria-label="Department workflow playbooks">
+          <button type="button" role="tab" aria-selected="true" data-playbook="engineering" class="filter-pill is-active">Engineering</button>
+          <button type="button" role="tab" aria-selected="false" data-playbook="revops" class="filter-pill">Revenue Ops</button>
+          <button type="button" role="tab" aria-selected="false" data-playbook="support" class="filter-pill">Customer Support</button>
+          <button type="button" role="tab" aria-selected="false" data-playbook="finance" class="filter-pill">Finance &amp; Legal</button>
+        </div>
+
+        <!-- Dynamic Playbook Content Card -->
+        <div class="mt-10 grid grid-cols-1 items-center gap-8 rounded-2xl border border-surface-200 bg-white p-6 shadow-card-light dark:border-white/10 dark:bg-surface-900/85 dark:shadow-card-dark lg:grid-cols-12 lg:p-10" data-reveal>
+          <!-- Left: Details -->
+          <div class="lg:col-span-5">
+            <span id="playbook-metric" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              Avg. 14 hrs/week reclaimed per squad
+            </span>
+            <h3 id="playbook-title" class="mt-4 text-2xl font-bold text-surface-950 dark:text-white sm:text-3xl">
+              Autonomous PR Security &amp; Architecture Review
+            </h3>
+            <p id="playbook-desc" class="mt-3 text-sm leading-relaxed text-surface-600 dark:text-surface-300 sm:text-base">
+              Trigger an agent on every GitHub pull request to audit breaking API changes, check migration safety, and post inline code fixes automatically.
+            </p>
+            <ul id="playbook-bullets" class="mt-6 space-y-3 text-sm text-surface-700 dark:text-surface-200">
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                <span>Diff-aware RAG over your internal RFCs &amp; style guides</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                <span>Blocks merge automatically on high-severity CVE detections</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                <span>Syncs release notes directly to Linear &amp; Slack #releases</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Interactive Code Window -->
+          <div class="lg:col-span-7">
+            <div class="overflow-hidden rounded-xl border border-surface-800 bg-surface-950 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-white/10 bg-surface-900 px-4 py-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+                  <span id="playbook-filename" class="ml-2 font-mono text-xs text-surface-400">pr-guardian.ts</span>
+                </div>
+                <button id="copy-code-btn" type="button" class="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-surface-300 transition-colors hover:bg-white/10 hover:text-white">
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre class="overflow-x-auto p-5 font-mono text-xs leading-6 text-surface-200 sm:text-[13px]"><code id="playbook-code">import { workflow, agent, connectors } from '@synthflow/sdk';
+
+export const prGuardian = workflow('pr-security-review', {
+  trigger: connectors.github.onPullRequest({ branches: ['main'] }),
+  guardrails: { piiRedaction: true, maxCostUsd: 0.15 },
+})
+  .step('analyzeDiff', agent({
+    model: 'claude-3.7-sonnet',
+    fallback: 'gpt-4o',
+    knowledgeBase: ['engineering-rfcs', 'security-checklist'],
+  }))
+  .branch(
+    (ctx) =&gt; ctx.analyzeDiff.riskScore &gt;= 8,
+    connectors.slack.requestApproval({ channel: '#sec-ops' })
+  )
+  .step('postReview', connectors.github.createReviewComments());</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. FILTERABLE INTEGRATIONS ECOSYSTEM
+    ========================================================================== -->
+    <section id="integrations" class="scroll-mt-20 py-20 sm:py-28">
+      <div class="container">
+        <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end" data-reveal>
+          <div class="max-w-2xl">
+            <span class="section-badge">300+ Native Connectors</span>
+            <h2 class="mt-4 text-3xl font-extrabold text-surface-950 dark:text-white sm:text-5xl">
+              Connects seamlessly with your entire stack
+            </h2>
+            <p class="mt-4 text-base text-surface-600 dark:text-surface-300">
+              Authenticate once with OAuth2 or scoped secrets. Need an internal service? Import any OpenAPI or GraphQL schema in 15 seconds.
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full lg:w-72">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-surface-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="integration-search" type="search" placeholder="Search connectors..." aria-label="Search integrations" class="w-full rounded-xl border border-surface-200 bg-white py-2.5 pl-10 pr-4 text-sm text-surface-900 placeholder:text-surface-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-surface-900 dark:text-white" />
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter integrations by category">
+          <button type="button" data-int-filter="all" class="filter-pill is-active !py-1.5 !text-xs">All Connectors</button>
+          <button type="button" data-int-filter="ai" class="filter-pill !py-1.5 !text-xs">AI Models</button>
+          <button type="button" data-int-filter="crm" class="filter-pill !py-1.5 !text-xs">CRM &amp; Data</button>
+          <button type="button" data-int-filter="dev" class="filter-pill !py-1.5 !text-xs">DevTools</button>
+          <button type="button" data-int-filter="comms" class="filter-pill !py-1.5 !text-xs">Messaging</button>
+        </div>
+
+        <!-- Integration Cards Grid -->
+        <div id="integrations-grid" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="ai" data-name="openai gpt-4o">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">OA</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">OpenAI</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">GPT-4o, o3 &amp; Realtime API</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="ai" data-name="anthropic claude sonnet">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 font-mono text-sm font-bold text-amber-600 dark:text-amber-400">AN</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">Anthropic</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">Claude 3.7 Sonnet &amp; Opus</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="ai" data-name="google gemini vertex">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 font-mono text-sm font-bold text-brand-600 dark:text-brand-400">GM</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">Google Gemini</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">2M-token multimodal context</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="comms" data-name="slack messaging approvals">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-fuchsia-500/10 font-mono text-sm font-bold text-fuchsia-600 dark:text-fuchsia-400">SL</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">Slack</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">Interactive approvals &amp; bots</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="crm" data-name="hubspot crm leads">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 font-mono text-sm font-bold text-orange-600 dark:text-orange-400">HS</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">HubSpot</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">Lead scoring &amp; deal sync</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="crm" data-name="salesforce enterprise crm">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 font-mono text-sm font-bold text-sky-600 dark:text-sky-400">SF</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">Salesforce</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">Bi-directional object sync</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="dev" data-name="github pull requests ci">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-500/15 font-mono text-sm font-bold text-surface-800 dark:text-surface-200">GH</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">GitHub</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">PR reviews, issues &amp; actions</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="dev" data-name="linear issues roadmap">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">LN</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">Linear</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">Automated bug triage &amp; specs</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="dev" data-name="postgresql supabase database sql">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 font-mono text-sm font-bold text-cyan-600 dark:text-cyan-400">PG</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">PostgreSQL</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">Read-only SQL &amp; pgvector</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="crm" data-name="stripe billing invoices">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 font-mono text-sm font-bold text-violet-600 dark:text-violet-400">ST</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">Stripe</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">Billing alerts &amp; refunds</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="comms" data-name="zendesk support tickets">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-500/10 font-mono text-sm font-bold text-teal-600 dark:text-teal-400">ZD</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">Zendesk</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">Tier-1 ticket resolution</p>
+            </div>
+          </div>
+
+          <div class="integration-card bento-card flex items-center gap-4 !p-4" data-category="crm" data-name="notion docs wiki knowledge">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-500/15 font-mono text-sm font-bold text-surface-800 dark:text-surface-200">NT</div>
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-bold text-surface-950 dark:text-white">Notion</h3>
+              <p class="truncate text-xs text-surface-500 dark:text-surface-400">Live RAG knowledge indexing</p>
+            </div>
+          </div>
+        </div>
+
+        <p id="integrations-empty" class="mt-8 hidden text-center text-sm text-surface-500 dark:text-surface-400">
+          No matching connectors found. Remember — you can also import any custom REST or GraphQL API!
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. TRANSPARENT PRICING + MONTHLY/ANNUAL TOGGLE + ROI CALCULATOR
+    ========================================================================== -->
+    <section id="pricing" class="scroll-mt-20 border-y border-surface-200/80 bg-white/70 py-20 dark:border-white/[0.06] dark:bg-surface-900/35 sm:py-28">
+      <div class="container">
+        <div class="mx-auto max-w-3xl text-center" data-reveal>
+          <span class="section-badge">Simple, Predictable Pricing</span>
+          <h2 class="mt-4 text-3xl font-extrabold text-surface-950 dark:text-white sm:text-5xl">
+            Start free, scale to millions of runs
+          </h2>
+          <p class="mt-4 text-base text-surface-600 dark:text-surface-300 sm:text-lg">
+            Bring your own LLM keys with zero token markup, or use SynthFlow's unified multi-model gateway.
+          </p>
+
+          <!-- Billing Period Toggle -->
+          <div class="mt-8 inline-flex items-center gap-3 rounded-full border border-surface-200 bg-white p-1.5 shadow-sm dark:border-white/10 dark:bg-surface-900">
+            <span id="label-monthly" class="pl-3 text-sm font-medium text-surface-500 transition-colors dark:text-surface-400">Monthly</span>
+            <button id="billing-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle annual billing" class="relative inline-flex h-7 w-[52px] items-center rounded-full bg-brand-600 p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+              <span id="billing-knob" class="inline-block h-5 w-5 translate-x-6 rounded-full bg-white shadow transition-transform duration-200"></span>
+            </button>
+            <span id="label-annual" class="flex items-center gap-2 pr-2 text-sm font-semibold text-surface-950 transition-colors dark:text-white">
+              Annual
+              <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Save 20%</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 3-Tier Pricing Grid -->
+        <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3" data-reveal>
+
+          <!-- Tier 1: Starter -->
+          <div class="pricing-card">
+            <div>
+              <h3 class="text-lg font-bold text-surface-950 dark:text-white">Starter</h3>
+              <p class="mt-1.5 text-sm text-surface-500 dark:text-surface-400">For solo builders prototyping AI workflows.</p>
+              <div class="mt-6 flex items-baseline gap-1">
+                <span class="font-display text-4xl font-extrabold text-surface-950 dark:text-white" data-price-monthly="$0" data-price-annual="$0">$0</span>
+                <span class="text-sm text-surface-500 dark:text-surface-400">/ month</span>
+              </div>
+              <p class="mt-1 text-xs text-surface-400" data-billing-note>Free forever — no credit card required</p>
+            </div>
+
+            <button type="button" data-open-modal="auth" data-auth-tab="signup" data-plan="Starter ($0/mo)" class="btn-secondary mt-7 w-full">
+              Get Started Free
+            </button>
+
+            <ul class="mt-7 space-y-3 border-t border-surface-200 pt-6 text-sm text-surface-600 dark:border-white/10 dark:text-surface-300">
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>2,500 workflow runs / month</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>Up to 5 active AI workflows</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>50+ standard connectors</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>7-day trace &amp; replay history</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>Community Discord support</li>
+            </ul>
+          </div>
+
+          <!-- Tier 2: Pro (Featured) -->
+          <div class="pricing-card pricing-card-featured">
+            <span class="absolute -top-3.5 right-6 inline-flex items-center rounded-full bg-gradient-to-r from-brand-500 to-accent-500 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md">
+              Most Popular
+            </span>
+            <div>
+              <h3 class="text-lg font-bold text-surface-950 dark:text-white">Pro</h3>
+              <p class="mt-1.5 text-sm text-surface-600 dark:text-surface-300">For scaling product, ops, and engineering teams.</p>
+              <div class="mt-6 flex items-baseline gap-1">
+                <span class="font-display text-4xl font-extrabold text-surface-950 dark:text-white" data-price-monthly="$49" data-price-annual="$39">$39</span>
+                <span class="text-sm text-surface-500 dark:text-surface-400">/ month</span>
+              </div>
+              <p class="mt-1 text-xs font-medium text-brand-600 dark:text-brand-300" data-billing-note-dynamic="pro">Billed annually ($468/yr) — save $120</p>
+            </div>
+
+            <button type="button" data-open-modal="auth" data-auth-tab="signup" data-plan="Pro Plan (14-Day Trial)" class="btn-primary mt-7 w-full">
+              Start 14-Day Free Trial
+            </button>
+
+            <ul class="mt-7 space-y-3 border-t border-surface-200 pt-6 text-sm text-surface-700 dark:border-white/10 dark:text-surface-200">
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-brand-500 dark:text-brand-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg><strong>100,000</strong> workflow runs / month</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-brand-500 dark:text-brand-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>Unlimited active workflows &amp; seats</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-brand-500 dark:text-brand-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>All 300+ connectors &amp; custom OpenAPI</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-brand-500 dark:text-brand-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>Human-in-the-loop Slack &amp; Teams approvals</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-brand-500 dark:text-brand-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>90-day trace logs &amp; automated evals</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-brand-500 dark:text-brand-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>Priority email &amp; Slack channel support</li>
+            </ul>
+          </div>
+
+          <!-- Tier 3: Enterprise -->
+          <div class="pricing-card">
+            <div>
+              <h3 class="text-lg font-bold text-surface-950 dark:text-white">Enterprise</h3>
+              <p class="mt-1.5 text-sm text-surface-500 dark:text-surface-400">For regulated orgs needing custom scale &amp; VPC.</p>
+              <div class="mt-6 flex items-baseline gap-1">
+                <span class="font-display text-4xl font-extrabold text-surface-950 dark:text-white" data-price-monthly="$249" data-price-annual="$199">$199</span>
+                <span class="text-sm text-surface-500 dark:text-surface-400">/ mo starting</span>
+              </div>
+              <p class="mt-1 text-xs text-surface-400" data-billing-note-dynamic="enterprise">Billed annually — custom volume SLA available</p>
+            </div>
+
+            <button type="button" data-open-modal="auth" data-auth-tab="signup" data-plan="Enterprise Inquiry" class="btn-secondary mt-7 w-full">
+              Contact Enterprise Sales
+            </button>
+
+            <ul class="mt-7 space-y-3 border-t border-surface-200 pt-6 text-sm text-surface-600 dark:border-white/10 dark:text-surface-300">
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>Unlimited custom run volume</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>Self-hosted AWS / GCP / Azure VPC</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>SAML SSO, SCIM &amp; granular RBAC</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>HIPAA BAA &amp; EU data residency</li>
+              <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>Dedicated Solutions Architect &amp; 99.99% SLA</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive ROI Savings Calculator -->
+        <div class="mt-12 rounded-2xl border border-surface-200 bg-white p-6 shadow-card-light dark:border-white/10 dark:bg-surface-900/90 dark:shadow-card-dark sm:p-8" data-reveal>
+          <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Interactive ROI Estimator</span>
+              <h3 class="mt-1.5 text-xl font-bold text-surface-950 dark:text-white sm:text-2xl">
+                Estimate what SynthFlow saves your team every year
+              </h3>
+
+              <div class="mt-6 space-y-5">
+                <div>
+                  <div class="mb-2 flex items-center justify-between text-sm">
+                    <label for="roi-team" class="font-medium text-surface-700 dark:text-surface-200">Team size automating workflows</label>
+                    <span id="roi-team-val" class="font-mono font-bold text-brand-600 dark:text-brand-400">12 people</span>
+                  </div>
+                  <input id="roi-team" type="range" min="1" max="100" value="12" class="synth-range w-full" />
+                </div>
+
+                <div>
+                  <div class="mb-2 flex items-center justify-between text-sm">
+                    <label for="roi-hours" class="font-medium text-surface-700 dark:text-surface-200">Manual repetitive hours / person / week</label>
+                    <span id="roi-hours-val" class="font-mono font-bold text-brand-600 dark:text-brand-400">6 hrs</span>
+                  </div>
+                  <input id="roi-hours" type="range" min="1" max="20" value="6" class="synth-range w-full" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 rounded-xl border border-brand-500/20 bg-brand-500/5 p-5 dark:bg-brand-950/40 lg:col-span-5">
+              <div>
+                <p class="text-xs font-medium text-surface-500 dark:text-surface-400">Hours Reclaimed / Mo</p>
+                <p id="roi-hours-saved" class="mt-1.5 font-display text-2xl font-extrabold text-surface-950 dark:text-white sm:text-3xl">246 hrs</p>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-surface-500 dark:text-surface-400">Est. Annual Savings</p>
+                <p id="roi-money-saved" class="mt-1.5 font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 sm:text-3xl">$191,880</p>
+              </div>
+              <p class="col-span-2 border-t border-brand-500/15 pt-3 text-[11px] text-surface-500 dark:text-surface-400">
+                Assumes 82% automation rate at $65/hr blended fully-loaded engineering &amp; ops cost.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         10. CUSTOMER TESTIMONIALS
+    ========================================================================== -->
+    <section class="py-20 sm:py-28">
+      <div class="container">
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="section-badge">Customer Stories</span>
+          <h2 class="mt-4 text-3xl font-extrabold text-surface-950 dark:text-white sm:text-5xl">
+            Loved by operators &amp; engineers alike
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3" data-reveal>
+          <article class="bento-card flex flex-col justify-between">
+            <div>
+              <span class="inline-flex rounded-full bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                -74% Ticket Resolution Time
+              </span>
+              <blockquote class="mt-4 text-sm leading-relaxed text-surface-700 dark:text-surface-200">
+                &ldquo;We replaced 14 brittle Python cron jobs and Zapier zaps with three SynthFlow pipelines in a single afternoon. Trace replay alone saved our on-call engineers hours every sprint.&rdquo;
+              </blockquote>
+            </div>
+            <div class="mt-6 flex items-center gap-3 border-t border-surface-200 pt-5 dark:border-white/10">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-violet-500 font-display text-xs font-bold text-white">MR</div>
+              <div>
+                <p class="text-sm font-bold text-surface-950 dark:text-white">Maya Ramachandran</p>
+                <p class="text-xs text-surface-500 dark:text-surface-400">VP of Engineering, Kinetix</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card flex flex-col justify-between">
+            <div>
+              <span class="inline-flex rounded-full bg-brand-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-600 dark:text-brand-300">
+                3.4x Outbound Pipeline Velocity
+              </span>
+              <blockquote class="mt-4 text-sm leading-relaxed text-surface-700 dark:text-surface-200">
+                &ldquo;Our RevOps team built an autonomous account-research agent with human approval in Slack. Reps now walk into discovery calls with executive briefs generated in 4 seconds.&rdquo;
+              </blockquote>
+            </div>
+            <div class="mt-6 flex items-center gap-3 border-t border-surface-200 pt-5 dark:border-white/10">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent-500 to-brand-500 font-display text-xs font-bold text-white">DK</div>
+              <div>
+                <p class="text-sm font-bold text-surface-950 dark:text-white">Daniel Kowalski</p>
+                <p class="text-xs text-surface-500 dark:text-surface-400">Head of Revenue Ops, Northstar</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card flex flex-col justify-between">
+            <div>
+              <span class="inline-flex rounded-full bg-violet-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-violet-600 dark:text-violet-300">
+                SOC 2 &amp; HIPAA Approved in 2 Weeks
+              </span>
+              <blockquote class="mt-4 text-sm leading-relaxed text-surface-700 dark:text-surface-200">
+                &ldquo;Deterministic schema guardrails and zero-retention VPC deployment meant our security team signed off immediately. Easily the cleanest AI infrastructure tool in our stack.&rdquo;
+              </blockquote>
+            </div>
+            <div class="mt-6 flex items-center gap-3 border-t border-surface-200 pt-5 dark:border-white/10">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-cyan-500 font-display text-xs font-bold text-white">EL</div>
+              <div>
+                <p class="text-sm font-bold text-surface-950 dark:text-white">Elena Lindholm</p>
+                <p class="text-xs text-surface-500 dark:text-surface-400">CTO, Helios Health Labs</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         11. FAQ ACCORDION
+    ========================================================================== -->
+    <section id="faq" class="scroll-mt-20 border-t border-surface-200/80 bg-white/60 py-20 dark:border-white/[0.06] dark:bg-surface-900/35 sm:py-28">
+      <div class="container max-w-3xl">
+        <div class="text-center" data-reveal>
+          <span class="section-badge">FAQ</span>
+          <h2 class="mt-4 text-3xl font-extrabold text-surface-950 dark:text-white sm:text-4xl">
+            Frequently asked questions
+          </h2>
+          <p class="mt-3 text-base text-surface-600 dark:text-surface-300">
+            Everything you need to know about security, model keys, and migrating existing automations.
+          </p>
+        </div>
+
+        <div class="mt-12 space-y-3" data-reveal>
+          <!-- FAQ 1 -->
+          <div class="faq-item rounded-2xl border border-surface-200 bg-white transition-colors dark:border-white/10 dark:bg-surface-900/80" data-open="true">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="true">
+              <span class="font-display text-base font-bold text-surface-950 dark:text-white">Is our company data ever used to train AI models?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 rotate-180 text-surface-500 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="px-6 pb-5 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+                  Never. SynthFlow AI maintains contractual zero-data-retention agreements with every upstream model provider, and we never train on customer prompts, payloads, or knowledge bases. Enterprise plans can also deploy completely inside your private VPC.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item rounded-2xl border border-surface-200 bg-white transition-colors dark:border-white/10 dark:bg-surface-900/80" data-open="false">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+              <span class="font-display text-base font-bold text-surface-950 dark:text-white">Can I bring my own OpenAI, Anthropic, or Gemini API keys?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-surface-500 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="px-6 pb-5 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+                  Yes! Every plan supports BYOK (Bring Your Own Key) encrypted with AES-256-GCM at rest with zero token markup. You can also connect self-hosted vLLM or Ollama endpoints for open-weights models.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item rounded-2xl border border-surface-200 bg-white transition-colors dark:border-white/10 dark:bg-surface-900/80" data-open="false">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+              <span class="font-display text-base font-bold text-surface-950 dark:text-white">How does SynthFlow differ from Zapier or Make?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-surface-500 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="px-6 pb-5 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+                  Traditional iPaaS tools bolt AI on as a single black-box action. SynthFlow is built from the ground up for multi-agent reasoning, automatic LLM fallback, deterministic JSON validation, Git/TypeScript sync, and step-level observability.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item rounded-2xl border border-surface-200 bg-white transition-colors dark:border-white/10 dark:bg-surface-900/80" data-open="false">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+              <span class="font-display text-base font-bold text-surface-950 dark:text-white">What happens if I exceed my monthly workflow runs?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-surface-500 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="px-6 pb-5 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+                  We never silently halt mission-critical pipelines. You receive alerts at 80% and 100% usage, and Pro workspaces seamlessly scale at $0.40 per additional 1,000 runs — or you can set a hard spending cap in workspace settings.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item rounded-2xl border border-surface-200 bg-white transition-colors dark:border-white/10 dark:bg-surface-900/80" data-open="false">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+              <span class="font-display text-base font-bold text-surface-950 dark:text-white">Can engineers version workflows in Git alongside application code?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-surface-500 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="px-6 pb-5 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+                  Absolutely. Every visual graph compiles to clean TypeScript or YAML. Edit in the browser canvas or in VS Code, run evals in GitHub Actions, and deploy via our CLI.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         12. HIGH-CONVERSION FINAL CTA BANNER
+    ========================================================================== -->
+    <section class="py-20 sm:py-24">
+      <div class="container">
+        <div class="relative overflow-hidden rounded-3xl border border-brand-500/30 bg-surface-950 px-6 py-14 text-center shadow-glow-brand sm:px-12 sm:py-20" data-reveal>
+          <div class="pointer-events-none absolute inset-0 hero-glow opacity-90" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-0 bg-grid-pattern opacity-40" aria-hidden="true"></div>
+
+          <div class="relative z-10 mx-auto max-w-2xl">
+            <h2 class="text-3xl font-extrabold text-white sm:text-5xl">
+              Ship your first AI workflow in under 5 minutes.
+            </h2>
+            <p class="mt-4 text-base text-surface-300 sm:text-lg">
+              Join 12,000+ teams automating research, support, and engineering workflows with full visibility and control.
+            </p>
+
+            <!-- Inline Work Email Form -->
+            <form id="cta-form" class="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row" novalidate>
+              <label for="cta-email" class="sr-only">Work email address</label>
+              <input id="cta-email" type="email" required placeholder="you@company.com" class="flex-1 rounded-xl border border-white/15 bg-white/10 px-4 py-3.5 text-sm text-white placeholder:text-surface-400 backdrop-blur focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/40" />
+              <button type="submit" class="btn-primary shrink-0 px-6 py-3.5">
+                Start Free
+              </button>
+            </form>
+            <p id="cta-feedback" class="mt-3 min-h-[1.25rem] text-xs font-medium text-surface-400">
+              Free Starter workspace &bull; Instant setup &bull; Cancel anytime
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       13. COMMERCIAL FOOTER
+  ========================================================================== -->
+  <footer class="border-t border-surface-200 bg-white pt-16 pb-10 dark:border-white/[0.08] dark:bg-surface-950">
+    <div class="container">
+      <div class="grid grid-cols-2 gap-10 md:grid-cols-6">
+        <!-- Brand Column -->
+        <div class="col-span-2">
+          <a href="#" class="inline-flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 text-white">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 17l5.5-10L13 13l7-7" /><path d="M15 6h5v5" />
+              </svg>
+            </span>
+            <span class="font-display text-lg font-bold text-surface-950 dark:text-white">
+              SynthFlow<span class="text-brand-500 dark:text-brand-400">AI</span>
+            </span>
+          </a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-surface-500 dark:text-surface-400">
+            The deterministic AI workflow orchestration platform for modern engineering and operations teams.
+          </p>
+          <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            All systems operational
+          </div>
+        </div>
+
+        <!-- Product -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-surface-950 dark:text-white">Product</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-surface-500 dark:text-surface-400">
+            <li><a href="#features" class="transition-colors hover:text-brand-600 dark:hover:text-white">Orchestrator</a></li>
+            <li><a href="#workflows" class="transition-colors hover:text-brand-600 dark:hover:text-white">Workflow SDK</a></li>
+            <li><a href="#integrations" class="transition-colors hover:text-brand-600 dark:hover:text-white">Integrations</a></li>
+            <li><a href="#pricing" class="transition-colors hover:text-brand-600 dark:hover:text-white">Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Solutions -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-surface-950 dark:text-white">Solutions</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-surface-500 dark:text-surface-400">
+            <li><a href="#workflows" class="transition-colors hover:text-brand-600 dark:hover:text-white">Engineering</a></li>
+            <li><a href="#workflows" class="transition-colors hover:text-brand-600 dark:hover:text-white">Revenue Ops</a></li>
+            <li><a href="#workflows" class="transition-colors hover:text-brand-600 dark:hover:text-white">Customer Support</a></li>
+            <li><a href="#pricing" class="transition-colors hover:text-brand-600 dark:hover:text-white">Enterprise VPC</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-surface-950 dark:text-white">Resources</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-surface-500 dark:text-surface-400">
+            <li><a href="#faq" class="transition-colors hover:text-brand-600 dark:hover:text-white">Documentation</a></li>
+            <li><a href="#faq" class="transition-colors hover:text-brand-600 dark:hover:text-white">API Reference</a></li>
+            <li><a href="#faq" class="transition-colors hover:text-brand-600 dark:hover:text-white">Security &amp; SOC 2</a></li>
+            <li><a href="#faq" class="transition-colors hover:text-brand-600 dark:hover:text-white">Changelog</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-surface-950 dark:text-white">Company</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-surface-500 dark:text-surface-400">
+            <li><a href="#" class="transition-colors hover:text-brand-600 dark:hover:text-white">About</a></li>
+            <li><a href="#" class="transition-colors hover:text-brand-600 dark:hover:text-white">Careers</a></li>
+            <li><a href="#" class="transition-colors hover:text-brand-600 dark:hover:text-white">Privacy Policy</a></li>
+            <li><a href="#" class="transition-colors hover:text-brand-600 dark:hover:text-white">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-surface-200 pt-8 text-xs text-surface-500 dark:border-white/[0.08] dark:text-surface-400 sm:flex-row">
+        <p>&copy; <span id="footer-year">2026</span> SynthFlow AI, Inc. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <a href="#" aria-label="X / Twitter" class="transition-colors hover:text-surface-900 dark:hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="GitHub" class="transition-colors hover:text-surface-900 dark:hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="transition-colors hover:text-surface-900 dark:hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       14. INTERACTIVE MODALS (AUTH / FREE TRIAL & DEMO WALKTHROUGH) + TOASTS
+  ========================================================================== -->
+
+  <!-- Auth / Trial Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-950/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="relative w-full max-w-md rounded-2xl border border-surface-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-surface-900 sm:p-7">
+      <button type="button" data-close-modal aria-label="Close modal" class="absolute right-4 top-4 rounded-lg p-1.5 text-surface-400 transition-colors hover:bg-surface-100 hover:text-surface-700 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"/></svg>
+      </button>
+
+      <div class="mb-5 flex gap-2 rounded-xl bg-surface-100 p-1 dark:bg-surface-950">
+        <button type="button" data-auth-switch="signup" class="auth-tab flex-1 rounded-lg bg-white py-2 text-xs font-bold text-surface-900 shadow-sm dark:bg-brand-600 dark:text-white">Create Workspace</button>
+        <button type="button" data-auth-switch="signin" class="auth-tab flex-1 rounded-lg py-2 text-xs font-semibold text-surface-500 dark:text-surface-400">Sign In</button>
+      </div>
+
+      <h3 id="auth-modal-title" class="font-display text-xl font-bold text-surface-950 dark:text-white">Start building with SynthFlow AI</h3>
+      <p id="auth-plan-badge" class="mt-1 text-xs font-medium text-brand-600 dark:text-brand-400">Selected: Pro Free Trial</p>
+
+      <form id="auth-form" class="mt-5 space-y-4">
+        <div id="auth-name-wrap">
+          <label for="auth-name" class="mb-1.5 block text-xs font-semibold text-surface-700 dark:text-surface-300">Full Name</label>
+          <input id="auth-name" type="text" placeholder="Alex Rivera" class="w-full rounded-xl border border-surface-200 bg-surface-50 px-3.5 py-2.5 text-sm text-surface-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-surface-950 dark:text-white" />
+        </div>
+        <div>
+          <label for="auth-email" class="mb-1.5 block text-xs font-semibold text-surface-700 dark:text-surface-300">Work Email</label>
+          <input id="auth-email" type="email" required placeholder="alex@company.com" class="w-full rounded-xl border border-surface-200 bg-surface-50 px-3.5 py-2.5 text-sm text-surface-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-surface-950 dark:text-white" />
+        </div>
+        <div>
+          <label for="auth-password" class="mb-1.5 block text-xs font-semibold text-surface-700 dark:text-surface-300">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-surface-200 bg-surface-50 px-3.5 py-2.5 text-sm text-surface-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-surface-950 dark:text-white" />
+        </div>
+        <button id="auth-submit-btn" type="submit" class="btn-primary w-full py-3">Create Free Workspace</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Demo Modal -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-950/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-surface-900 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <div>
+          <h3 id="demo-modal-title" class="font-display text-lg font-bold text-white">SynthFlow AI — 2-Minute Interactive Walkthrough</h3>
+          <p class="text-xs text-surface-400">Replace this interactive preview with your Loom, YouTube, or Vimeo embed.</p>
+        </div>
+        <button type="button" data-close-modal aria-label="Close demo modal" class="rounded-lg p-1.5 text-surface-400 hover:bg-white/10 hover:text-white">
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"/></svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="relative flex aspect-video flex-col items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-surface-950 bg-grid-pattern p-6 text-center">
+          <div class="pointer-events-none absolute inset-0 hero-glow opacity-80"></div>
+          <div class="relative z-10 max-w-md">
+            <span id="demo-step-pill" class="inline-flex rounded-full bg-brand-500/20 px-3 py-1 font-mono text-xs font-semibold text-brand-300">Chapter 01 / 03</span>
+            <h4 id="demo-step-title" class="mt-4 font-display text-2xl font-bold text-white">1. Connect triggers &amp; knowledge bases</h4>
+            <p id="demo-step-desc" class="mt-2 text-sm text-surface-300">
+              Bind webhooks from HubSpot, GitHub, or Zendesk and attach live vector collections with automatic incremental syncing.
+            </p>
+          </div>
+        </div>
+        <div class="mt-4 grid grid-cols-3 gap-2.5">
+          <button type="button" data-demo-chapter="0" class="demo-chapter-btn rounded-xl border border-brand-500 bg-brand-500/15 px-3 py-2.5 text-left text-xs font-semibold text-white">
+            01. Triggers &amp; RAG
+          </button>
+          <button type="button" data-demo-chapter="1" class="demo-chapter-btn rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-left text-xs font-medium text-surface-300 hover:bg-white/10">
+            02. Guardrails &amp; Approvals
+          </button>
+          <button type="button" data-demo-chapter="2" class="demo-chapter-btn rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-left text-xs font-medium text-surface-300 hover:bg-white/10">
+            03. Deploy &amp; Replay
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true" class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2.5"></div>
+
+  <!-- Clean, Modular Vanilla JavaScript -->
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>
